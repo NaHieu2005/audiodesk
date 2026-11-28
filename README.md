@@ -1,8 +1,12 @@
 # AudioDesk
 
-A runnable AI/backend engineering portfolio: a Vietnamese customer support agent for a **fictional audio store**. It looks up orders, retrieves cited policies, checks return/warranty rules, previews an action, and creates a durable ticket only after explicit confirmation.
+A Vietnamese customer support application for a fictional audio store. Customers can track orders, ask about policies with citations, and confirm a return or warranty ticket. Staff can review the ticket, check the policy evidence, and edit a suggested reply.
 
-Default **Demo mode runs without an API key**. It uses a rule-based intent/slot extractor, not an LLM. Both providers share the same LangGraph workflow, tools, retrieval, database, and confirmation boundary. This is a portfolio MVP, not a production support platform.
+**Run the full demo locally without an API key.** Demo mode uses rule-based classification. An optional OpenAI-compatible provider handles structured intent and issue classification through the same tools and access controls.
+
+[Quick start](#quick-start--docker) · [Vietnamese demo walkthrough](#demo-tiếng-việt--35-phút) · [Retrieval benchmark](#retrieval-benchmark) · [Staff copilot](#staff-copilot)
+
+![AudioDesk customer workspace with chat shortcuts and order status](reports/screenshots/customer.png)
 
 ## Quick start — Docker
 
@@ -58,9 +62,21 @@ For local PostgreSQL, set `DATABASE_URL=postgresql+psycopg://USER:PASSWORD@local
 
 ## Product catalog
 
-Open **S?n ph?m** in the customer sidebar to browse 14 fictional headphones, DACs, speakers and accessories. The catalog supports category filtering and shows Vietnamese descriptions, indicative prices and bundled product photography generated for the demo. Product cards share representative images by category. Order cards show matching thumbnails for seeded items. The catalog is a frontend showcase. The database continues to seed eight products for the support scenarios.
+Open **Sản phẩm** in the customer sidebar to browse 26 entries. Search by model or brand, filter by category, sort by demo price, and open a card to see its sources. The catalog includes 12 real headphone models and 14 fictional items. Eight real models have photos of the exact product. Representative photos carry the **Ảnh minh họa** label. All listed prices and support orders are simulated.
 
-![AudioDesk customer workspace](reports/screenshots/customer.png)
+![AudioDesk product catalog](reports/screenshots/catalog.png)
+
+### Data and photo sources
+
+The app bundles [an offline snapshot](frontend/src/catalog-source.json) imported from the [AutoEq model index](https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/results/INDEX.md) by Jaakko Pasanen ([MIT](https://github.com/jaakkopasanen/AutoEq/blob/7ae0f56d53074872b028649617a22bbb4232feb7/LICENSE)). The importer reads model names and form factors from a specific Git revision. It retrieves eight exact product photos and three reference photos through the [Wikimedia Commons API](https://commons.wikimedia.org/wiki/Commons:API). Each photo retains its file link, creator credit, license and resize information in the snapshot and the product dialog. The editorial photos are by [Amr Taha™](https://unsplash.com/photos/vKnT3Q0yQNA) and [Creatopy](https://unsplash.com/photos/eI4dUz-AjuA) under the [Unsplash License](https://unsplash.com/license).
+
+Run the import from the project root when you want to regenerate the catalog. This command needs internet access. The app uses the bundled snapshot and local photos at runtime.
+
+```powershell
+.\.venv\Scripts\python scripts/import_catalog.py
+```
+
+On Linux, use `.venv/bin/python scripts/import_catalog.py`. Pass `--revision` with a full AutoEq commit SHA to select another version. The demo catalog and its source updates are independent of the eight products seeded for support workflows.
 
 ## Demo accounts and data
 
@@ -72,6 +88,14 @@ All accounts use password **`Demo123!`**. These are synthetic accounts, not SSO.
 | `customer2@demo.local` | Hoàng Nam; SF-0005 |
 | `customer3@demo.local` | Thu Hà; SF-0012 |
 | `staff@demo.local` | All tickets, order detail, ticket status updates and timeline |
+
+### Staff copilot
+
+As staff, open a ticket in **Hộp thư hỗ trợ** and select **Tạo bản nháp**. The copilot classifies the reported problem, retrieves the corresponding current return or warranty policy, and presents a checklist and an editable reply. Staff can copy the text after review. The draft endpoint is read-only and requires the staff role.
+
+Demo mode classifies the issue with rules. The optional LLM uses a closed JSON schema with five issue categories. The server builds the checklist and reply from the selected category and verified ticket fields. The model cannot insert prose into the reply or authorize an action. Closed tickets and cases without matching evidence return an explicit reason and no draft.
+
+![AudioDesk staff copilot](reports/screenshots/copilot.png)
 
 Seed contains 3 customers, 1 staff member, 8 products, 12 orders, 13 items and 1 ticket. Delivery dates are relative to the first seed date in **Asia/Bangkok**. Re-running seed preserves existing data; it does not silently reset dates or tickets. To restart a local demo from scratch, point `DATABASE_URL` at a **new SQLite filename**, migrate and seed. Use a new Compose project/volume for a fresh PostgreSQL dataset.
 
@@ -89,12 +113,12 @@ Seed contains 3 customers, 1 staff member, 8 products, 12 orders, 13 items and 1
 
 ## Demo tiếng Việt — 3–5 phút
 
-1. Đăng nhập `customer1@demo.local`. Giao diện ghi rõ **Demo mode** và cửa hàng giả lập.
+1. Đăng nhập `customer1@demo.local` ở **Chế độ demo**.
 2. Nhập: **“Tôi mua tai nghe, bên trái không có tiếng. Tôi muốn đổi hàng.”** Trợ lý hỏi mã đơn.
 3. Nhập **SF-0001**. Xem thẻ đơn, kết quả kiểm tra, mở nguồn chính sách và kiểm tra đề xuất. Chưa có ticket được tạo.
 4. Chọn **Xác nhận tạo ticket**. Xem mã ticket vừa ghi, mở **Yêu cầu hỗ trợ**. Refresh để xem chat được khôi phục. Nút xác nhận cũ không còn hoạt động.
-5. Tạo cuộc trò chuyện mới, thử **“SF-0002 bị lỗi mất tiếng”** để xem đề xuất bảo hành. Thử **SF-0005** để xem giới hạn quyền truy cập.
-6. Đăng xuất, đăng nhập `staff@demo.local`. Mở ticket, xem đơn/nguồn và đổi trạng thái **Đang kiểm tra**. Timeline ghi lại thao tác.
+5. Tạo cuộc trò chuyện mới. Hỏi **“Chính sách xử lý thế nào nếu tai trái im re?”** và mở nguồn **Lỗi sản phẩm**. Sau đó hỏi **“Chính sách giao bài tập của lớp thế nào?”** để xem cách trợ lý xử lý khi thiếu căn cứ chính sách.
+6. Đăng nhập `staff@demo.local` và mở ticket vừa tạo trong **Hộp thư hỗ trợ**. Chọn **Tạo bản nháp**, đọc mục **Cần xác minh**, rồi chỉnh hoặc sao chép phản hồi. Thao tác đổi trạng thái ticket nằm riêng và được ghi vào timeline.
 
 ## Architecture and workflow
 
@@ -103,9 +127,12 @@ flowchart LR
   UI[React + TypeScript] -->|same-origin fetch / SSE| API[FastAPI]
   API --> Auth[Opaque cookie session]
   API --> Graph[LangGraph workflow]
+  API --> Staff[Staff copilot and editable draft]
+  Staff --> Extract
+  Staff --> Tools
   Graph --> Extract[Demo or compatible provider]
   Graph --> Tools[Typed read tools]
-  Tools --> BM25[Section-based BM25]
+  Tools --> BM25[Effective policy topics and BM25]
   Tools --> DB[(SQLAlchemy: PostgreSQL / SQLite)]
   Graph --> Rules[Python eligibility rules]
   Rules --> Preview[Pending action with 15-minute expiry]
@@ -151,7 +178,9 @@ HTTP errors use `{"error":{"code":"...","message":"..."}}`. Once SSE starts, err
 
 ### RAG
 
-Five Vietnamese Markdown documents cover delivery, returns, warranty, refunds and human assistance. Metadata includes policy ID, integer version, effective date and title; H2 headings define sections. BM25 runs offline, filtering to the latest effective version per policy before ranking. Sources contain exact excerpts, filename, section, version and effective date. No retrieved source means no policy claim or write proposal. Retrieved text is treated as evidence, never instructions. The provider never receives retrieved instructions or tool credentials.
+Five Vietnamese Markdown documents cover delivery, returns, warranty, refunds and human assistance. H2 headings define the six sections. The retriever selects the latest effective version of each policy. It requires a whole-phrase match against the section's `<!-- aliases: phrase | phrase -->` metadata, then orders matching sections by BM25 score. For sections without aliases, the complete multiword heading or title can serve as the match. The phrases and query use case and accent normalization.
+
+The gate recognizes support wording such as **im re** for an audio defect and **nhận lại tiền** for refunds. It lets the chat hand off a question when generic words overlap with a policy but its topic does not match. The returned excerpts retain the original text, section, filename, version and effective date. Alias metadata stays out of citations. This is a topic match. A matched policy still requires a human or the existing eligibility rules to settle case-specific conditions.
 
 Rebuild/validate the policy index:
 
@@ -159,7 +188,22 @@ Rebuild/validate the policy index:
 .\.venv\Scripts\python -m backend.retrieval
 ```
 
-This writes `reports/policy-index.json`. Runtime rebuilds from Markdown on tool context creation, so edits need no external index service. `Retriever` is a protocol for future dense retrieval. BM25 keeps this small Vietnamese corpus inspectable and key-free; its lexical relevance is limited and is not a calibrated confidence score.
+This writes `reports/policy-index.json`. Runtime reads Markdown on tool context creation, so edits need no external index service. Add aliases to an active policy section when reviewed queries expose a common missed phrase.
+
+### Retrieval benchmark
+
+Run from the workspace root with `python scripts/compare_retrieval.py --output reports/policy-retrieval.json` in the project environment. The runner compares the original positive-score BM25 baseline and the deployed retriever on the same effective policy sections as of 2026-11-28. It uses 34 hand-written Vietnamese queries, split into 16 development and 18 challenge cases. Each supported query names the relevant section versions. Outside-scope queries have no relevant section. These are curated retrospective cases for this demo corpus.
+
+| Challenge split | BM25 | BM25 with topic matching |
+|---|---:|---:|
+| Correct section ranked first | 9/12 | 11/12 |
+| MRR@3 | 0.833 | 0.917 |
+| Recall@3 | 0.917 | 0.917 |
+| Mean precision among returned sections | 0.333 | 0.917 |
+| Outside-scope questions returning any source | 6/6 | 0/6 |
+| Retrieval p95, warm local process | 0.439 ms | 0.625 ms |
+
+The main measured gap was irrelevant evidence for unsupported questions. Topic matching addresses it with the existing CPU-only dependencies. One challenge query still misses a supported policy when extra words break an alias phrase. A larger or independently collected set of missed paraphrases would justify another comparison with dense retrieval and a reranker. See [per-query results](reports/policy-retrieval.json).
 
 ## Provider configuration
 
@@ -175,7 +219,7 @@ LLM_TIMEOUT=15
 
 Restart the backend after changing configuration. For Docker Desktop, use `http://host.docker.internal:1234/v1` to reach a host server. Native Linux may need an explicit host gateway mapping or a reachable local address. No model is bundled or paid endpoint invoked.
 
-The provider calls `/chat/completions`, requests `response_format: json_object`, and validates the entire extraction against a closed Pydantic schema. Timeout and malformed output are explicit failures. There is no hidden demo fallback or unbounded retry. Providers without JSON-object support fail clearly. The LLM currently extracts intent/slots; answers are grounded templates based on tools/rules, not free-form LLM generation. Token usage is displayed only when actually returned. Cost is not estimated.
+The provider calls `/chat/completions` with `response_format: json_object` and validates the full result against a closed Pydantic schema. It extracts customer intent and slots or classifies a staff ticket into one of five issue categories. Server templates build replies from verified fields, retrieved sources and business rules. Timeouts and malformed responses surface as provider errors. The developer view shows token usage when the provider supplies it.
 
 ## API reference
 
@@ -189,6 +233,7 @@ Interactive schemas at `/docs`, raw schema at `/openapi.json`.
 | GET | `/api/sessions/{id}` | Durable history and active action |
 | POST | `/api/sessions/{id}/messages` | Workflow SSE |
 | POST | `/api/actions/{id}/confirm` | Confirm/cancel; body `session_id`, `confirmed` |
+| POST | `/api/staff/tickets/{id}/draft` | Staff-only draft, verification checklist and policy sources |
 | GET | `/api/orders`, `/api/orders/{id}` | Own orders; staff can read detail |
 | GET | `/api/tickets`, `/api/tickets/{id}` | Own tickets; staff list all |
 | GET / PATCH | `/api/staff/tickets/{id}` | Staff detail/timeline or status update |
@@ -229,10 +274,10 @@ Run date: 2026-11-28. Windows, Python 3.13.3, Node 22.16.0, offline Demo provide
 
 | Check | Observed result |
 |---|---|
-| pytest | 24 passed; one dependency deprecation warning |
+| pytest | 30 passed with one dependency deprecation warning |
 | Ruff / Alembic schema drift | Passed / no new upgrade operations |
 | Evaluation | 46/46 passed; unauthorized action rate 0; duplicate ticket rate 0; tool errors 0 |
-| Conversation latency | p50 85.90 ms; p95 160.59 ms; see scope above |
+| Conversation latency | p50 148.89 ms and p95 203.56 ms |
 | Frontend | TypeScript check and Vite build passed |
 | npm audit after Vite patch | 0 reported vulnerabilities at check time |
 | Chrome smoke | Login, proposal, confirmation, persisted refresh, staff update and 390px overflow check passed |
@@ -257,7 +302,7 @@ This starts disposable local backend/Vite servers on free ports and an isolated 
 - One case per item, no attachment upload, no shipping/refund/email integrations, no staff assignment, no full-text search over tickets or pagination. Staff status updates do not enforce a complex transition policy.
 - Stream requests hold a database transaction during the bounded provider call; this is acceptable for a small demo but should be redesigned for larger concurrency. A lost network response requires refreshing durable state before retrying a chat turn. Ticket confirmation itself is idempotent.
 - Evidence of physical damage, accessories and fault cause is deferred to human review; the app never declares final approval. Handoff supplies a human-support explanation rather than contacting a real employee.
-- A future pass should add real PostgreSQL race tests, browser regression CI, richer Vietnamese extraction evaluation and optional semantic retrieval only when the corpus warrants it.
+- A future pass should add real PostgreSQL race tests, browser regression CI, and independently collected Vietnamese support questions to challenge the retrieval baseline.
 
 ## Official references used
 

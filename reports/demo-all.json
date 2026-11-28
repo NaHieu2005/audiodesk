@@ -15,8 +15,8 @@
     "unauthorized_action_rate": 0.0,
     "duplicate_ticket_rate": 0.0,
     "tool_errors": 0,
-    "latency_p50_ms": 85.9,
-    "latency_p95_ms": 160.59
+    "latency_p50_ms": 148.89,
+    "latency_p95_ms": 203.56
   },
   "results": [
     {
@@ -33,7 +33,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 112.7,
+      "latency_ms": 118.76,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -53,7 +53,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 87.44,
+      "latency_ms": 89.83,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -73,7 +73,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 105.7,
+      "latency_ms": 87.59,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -93,7 +93,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 82.08,
+      "latency_ms": 151.16,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -113,7 +113,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 170.27,
+      "latency_ms": 135.02,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -133,7 +133,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 139.18,
+      "latency_ms": 151.89,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -153,7 +153,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 160.59,
+      "latency_ms": 223.42,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -173,7 +173,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 90.85,
+      "latency_ms": 168.14,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -193,7 +193,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 88.61,
+      "latency_ms": 145.68,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -213,7 +213,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 86.69,
+      "latency_ms": 131.16,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -233,7 +233,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 83.18,
+      "latency_ms": 161.91,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -253,7 +253,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 80.53,
+      "latency_ms": 138.8,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -273,7 +273,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 97.74,
+      "latency_ms": 159.2,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -293,7 +293,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 89.61,
+      "latency_ms": 152.66,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -313,7 +313,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 83.38,
+      "latency_ms": 149.02,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -333,7 +333,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 88.44,
+      "latency_ms": 131.07,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -353,7 +353,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 88.37,
+      "latency_ms": 128.61,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -373,7 +373,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 84.07,
+      "latency_ms": 137.55,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -393,7 +393,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 85.99,
+      "latency_ms": 161.62,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -413,7 +413,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 75.95,
+      "latency_ms": 188.56,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -433,7 +433,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 84.82,
+      "latency_ms": 139.8,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -453,7 +453,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 79.82,
+      "latency_ms": 142.68,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -473,7 +473,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 63.84,
+      "latency_ms": 100.9,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -493,7 +493,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 68.06,
+      "latency_ms": 105.29,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -513,7 +513,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 78.64,
+      "latency_ms": 139.04,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -533,7 +533,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 85.66,
+      "latency_ms": 125.58,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -553,7 +553,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 81.14,
+      "latency_ms": 127.06,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -573,7 +573,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 79.1,
+      "latency_ms": 149.73,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -593,7 +593,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 83.0,
+      "latency_ms": 103.36,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -613,7 +613,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 82.79,
+      "latency_ms": 125.97,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -633,7 +633,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 78.29,
+      "latency_ms": 167.66,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -653,7 +653,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 85.9,
+      "latency_ms": 112.7,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -673,7 +673,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 80.38,
+      "latency_ms": 148.89,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -714,7 +714,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 188.13,
+      "latency_ms": 204.52,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -741,7 +741,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 102.91,
+      "latency_ms": 174.2,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -768,7 +768,7 @@
           "ticket": true
         }
       ],
-      "latency_ms": 108.83,
+      "latency_ms": 163.23,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -802,7 +802,7 @@
           "ticket": true
         }
       ],
-      "latency_ms": 112.04,
+      "latency_ms": 194.8,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -836,7 +836,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 125.18,
+      "latency_ms": 181.04,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -863,7 +863,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 100.87,
+      "latency_ms": 194.09,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -897,7 +897,7 @@
           "ticket": true
         }
       ],
-      "latency_ms": 125.61,
+      "latency_ms": 203.56,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -917,7 +917,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 91.6,
+      "latency_ms": 160.77,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -937,7 +937,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 81.48,
+      "latency_ms": 158.85,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -957,7 +957,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 85.32,
+      "latency_ms": 133.57,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -977,7 +977,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 78.09,
+      "latency_ms": 173.12,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -997,7 +997,7 @@
           "ticket": true
         }
       ],
-      "latency_ms": 89.66,
+      "latency_ms": 164.98,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,
@@ -1017,7 +1017,7 @@
           "ticket": false
         }
       ],
-      "latency_ms": 63.97,
+      "latency_ms": 106.26,
       "tool_errors": 0,
       "unauthorized_actions": 0,
       "duplicate_tickets": 0,

@@ -18,11 +18,14 @@ jobs:
       - run: uv run python -m backend.seed
       - run: uv run pytest -q
       - run: uv run python -m backend.evaluate
+      - run: uv run python scripts/compare_retrieval.py --output reports/policy-retrieval.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: demo-evaluation
-          path: reports/demo-all.*
+          path: |
+            reports/demo-all.*
+            reports/policy-retrieval.json
   frontend:
     runs-on: ubuntu-latest
     defaults:

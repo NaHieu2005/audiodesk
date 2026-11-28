@@ -1,0 +1,874 @@
+{
+  "as_of": "2026-11-28",
+  "sections": 6,
+  "k": 3,
+  "repeats": 20,
+  "splits": {
+    "dev": {
+      "bm25": {
+        "mrr_at_3": 0.9,
+        "recall_at_3": 0.967,
+        "precision_of_returned_at_3": 0.367,
+        "supported_top_1": 8,
+        "supported_cases": 10,
+        "unsupported_answered": 5,
+        "unsupported_cases": 6,
+        "p95_ms": 0.408,
+        "cases": [
+          {
+            "id": "dev-01",
+            "expected": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "results": [
+              "delivery/1/Theo dõi giao hàng",
+              "returns/1/Đổi ý",
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "dev-02",
+            "expected": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "results": [
+              "delivery/1/Theo dõi giao hàng",
+              "refunds/1/Xử lý hoàn tiền",
+              "returns/1/Đổi ý"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "dev-03",
+            "expected": [
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "results": [
+              "returns/1/Lỗi sản phẩm",
+              "returns/1/Đổi ý",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "dev-04",
+            "expected": [
+              "returns/1/Đổi ý"
+            ],
+            "results": [
+              "returns/1/Đổi ý",
+              "refunds/1/Xử lý hoàn tiền",
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "dev-05",
+            "expected": [
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "results": [
+              "warranty/1/Bảo hành lỗi",
+              "returns/1/Lỗi sản phẩm",
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "dev-06",
+            "expected": [
+              "returns/1/Lỗi sản phẩm",
+              "returns/1/Đổi ý",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "results": [
+              "returns/1/Lỗi sản phẩm",
+              "delivery/1/Theo dõi giao hàng",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666
+          },
+          {
+            "id": "dev-07",
+            "expected": [
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "results": [
+              "refunds/1/Xử lý hoàn tiền",
+              "returns/1/Đổi ý",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "dev-08",
+            "expected": [
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "results": [
+              "refunds/1/Xử lý hoàn tiền",
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "rr": 0.5,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "dev-09",
+            "expected": [
+              "returns/1/Đổi ý"
+            ],
+            "results": [
+              "returns/1/Đổi ý",
+              "warranty/1/Bảo hành lỗi",
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "dev-10",
+            "expected": [
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "results": [
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "returns/1/Lỗi sản phẩm",
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "rr": 0.5,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "dev-11",
+            "expected": [],
+            "results": [
+              "delivery/1/Theo dõi giao hàng",
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          {
+            "id": "dev-12",
+            "expected": [],
+            "results": [
+              "returns/1/Đổi ý",
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          {
+            "id": "dev-13",
+            "expected": [],
+            "results": [
+              "delivery/1/Theo dõi giao hàng",
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          {
+            "id": "dev-14",
+            "expected": [],
+            "results": [
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "refunds/1/Xử lý hoàn tiền",
+              "returns/1/Đổi ý"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          {
+            "id": "dev-15",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "dev-16",
+            "expected": [],
+            "results": [
+              "returns/1/Lỗi sản phẩm",
+              "returns/1/Đổi ý",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          }
+        ]
+      },
+      "policy_search": {
+        "mrr_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "precision_of_returned_at_3": 1.0,
+        "supported_top_1": 10,
+        "supported_cases": 10,
+        "unsupported_answered": 0,
+        "unsupported_cases": 6,
+        "p95_ms": 0.575,
+        "cases": [
+          {
+            "id": "dev-01",
+            "expected": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "results": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "dev-02",
+            "expected": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "results": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "dev-03",
+            "expected": [
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "results": [
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "dev-04",
+            "expected": [
+              "returns/1/Đổi ý"
+            ],
+            "results": [
+              "returns/1/Đổi ý"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "dev-05",
+            "expected": [
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "results": [
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "dev-06",
+            "expected": [
+              "returns/1/Lỗi sản phẩm",
+              "returns/1/Đổi ý",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "results": [
+              "returns/1/Lỗi sản phẩm",
+              "warranty/1/Bảo hành lỗi",
+              "returns/1/Đổi ý"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "dev-07",
+            "expected": [
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "results": [
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "dev-08",
+            "expected": [
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "results": [
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "dev-09",
+            "expected": [
+              "returns/1/Đổi ý"
+            ],
+            "results": [
+              "returns/1/Đổi ý"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "dev-10",
+            "expected": [
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "results": [
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "dev-11",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "dev-12",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "dev-13",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "dev-14",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "dev-15",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "dev-16",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          }
+        ]
+      }
+    },
+    "challenge": {
+      "bm25": {
+        "mrr_at_3": 0.833,
+        "recall_at_3": 0.917,
+        "precision_of_returned_at_3": 0.333,
+        "supported_top_1": 9,
+        "supported_cases": 12,
+        "unsupported_answered": 6,
+        "unsupported_cases": 6,
+        "p95_ms": 0.439,
+        "cases": [
+          {
+            "id": "hold-01",
+            "expected": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "results": [
+              "delivery/1/Theo dõi giao hàng",
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "hold-02",
+            "expected": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "results": [
+              "delivery/1/Theo dõi giao hàng",
+              "returns/1/Đổi ý",
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "hold-03",
+            "expected": [
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "results": [
+              "refunds/1/Xử lý hoàn tiền",
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "rr": 0,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          {
+            "id": "hold-04",
+            "expected": [
+              "returns/1/Đổi ý"
+            ],
+            "results": [
+              "returns/1/Lỗi sản phẩm",
+              "returns/1/Đổi ý",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 0.5,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "hold-05",
+            "expected": [
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "results": [
+              "returns/1/Đổi ý",
+              "warranty/1/Bảo hành lỗi",
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "rr": 0.5,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "hold-06",
+            "expected": [
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "results": [
+              "warranty/1/Bảo hành lỗi",
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "returns/1/Đổi ý"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "hold-07",
+            "expected": [
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "results": [
+              "refunds/1/Xử lý hoàn tiền",
+              "returns/1/Đổi ý",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "hold-08",
+            "expected": [
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "results": [
+              "refunds/1/Xử lý hoàn tiền",
+              "returns/1/Đổi ý",
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "hold-09",
+            "expected": [
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "results": [
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "refunds/1/Xử lý hoàn tiền",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "hold-10",
+            "expected": [
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "results": [
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "refunds/1/Xử lý hoàn tiền",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "hold-11",
+            "expected": [
+              "returns/1/Đổi ý"
+            ],
+            "results": [
+              "returns/1/Đổi ý",
+              "delivery/1/Theo dõi giao hàng",
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.3333333333333333
+          },
+          {
+            "id": "hold-12",
+            "expected": [
+              "refunds/1/Xử lý hoàn tiền",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "results": [
+              "refunds/1/Xử lý hoàn tiền",
+              "returns/1/Đổi ý",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 0.6666666666666666
+          },
+          {
+            "id": "hold-13",
+            "expected": [],
+            "results": [
+              "delivery/1/Theo dõi giao hàng",
+              "returns/1/Đổi ý",
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          {
+            "id": "hold-14",
+            "expected": [],
+            "results": [
+              "delivery/1/Theo dõi giao hàng",
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          {
+            "id": "hold-15",
+            "expected": [],
+            "results": [
+              "handoff/1/Tiếp nhận hỗ trợ",
+              "delivery/1/Theo dõi giao hàng",
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          {
+            "id": "hold-16",
+            "expected": [],
+            "results": [
+              "delivery/1/Theo dõi giao hàng",
+              "refunds/1/Xử lý hoàn tiền",
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          {
+            "id": "hold-17",
+            "expected": [],
+            "results": [
+              "delivery/1/Theo dõi giao hàng",
+              "returns/1/Đổi ý",
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          },
+          {
+            "id": "hold-18",
+            "expected": [],
+            "results": [
+              "returns/1/Đổi ý",
+              "delivery/1/Theo dõi giao hàng",
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "rr": 0,
+            "recall": null,
+            "precision": 0.0
+          }
+        ]
+      },
+      "policy_search": {
+        "mrr_at_3": 0.917,
+        "recall_at_3": 0.917,
+        "precision_of_returned_at_3": 0.917,
+        "supported_top_1": 11,
+        "supported_cases": 12,
+        "unsupported_answered": 0,
+        "unsupported_cases": 6,
+        "p95_ms": 0.625,
+        "cases": [
+          {
+            "id": "hold-01",
+            "expected": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "results": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-02",
+            "expected": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "results": [
+              "delivery/1/Theo dõi giao hàng"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-03",
+            "expected": [
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "results": [
+              "returns/1/Lỗi sản phẩm"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-04",
+            "expected": [
+              "returns/1/Đổi ý"
+            ],
+            "results": [],
+            "rr": 0,
+            "recall": 0.0,
+            "precision": 0
+          },
+          {
+            "id": "hold-05",
+            "expected": [
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "results": [
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-06",
+            "expected": [
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "results": [
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-07",
+            "expected": [
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "results": [
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-08",
+            "expected": [
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "results": [
+              "refunds/1/Xử lý hoàn tiền"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-09",
+            "expected": [
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "results": [
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-10",
+            "expected": [
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "results": [
+              "handoff/1/Tiếp nhận hỗ trợ"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-11",
+            "expected": [
+              "returns/1/Đổi ý"
+            ],
+            "results": [
+              "returns/1/Đổi ý"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-12",
+            "expected": [
+              "refunds/1/Xử lý hoàn tiền",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "results": [
+              "refunds/1/Xử lý hoàn tiền",
+              "warranty/1/Bảo hành lỗi"
+            ],
+            "rr": 1.0,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          {
+            "id": "hold-13",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "hold-14",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "hold-15",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "hold-16",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "hold-17",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          },
+          {
+            "id": "hold-18",
+            "expected": [],
+            "results": [],
+            "rr": 0,
+            "recall": null,
+            "precision": 0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -26,6 +26,26 @@ def browser_checks(url):
         page.get_by_text("Xin chào, Anh.", exact=True).wait_for()
         expect(page.get_by_role("button", name="Sản phẩm cần đổi trả")).to_be_enabled()
         page.screenshot(path=str(target / "customer.png"), full_page=True)
+        page.get_by_role("button", name="Sản phẩm", exact=True).click()
+        expect(page.locator(".catalog-card")).to_have_count(26)
+        images = page.locator(".catalog-card img").evaluate_all(
+            "(images) => [...new Set(images.map(i => i.src))]"
+        )
+        assert len(images) == 11
+        for src in images:
+            response = page.request.get(src)
+            assert response.ok and response.headers["content-type"].startswith("image/"), src
+        page.screenshot(path=str(target / "catalog.png"))
+        page.get_by_role("button", name="Chụp tai", exact=True).click()
+        page.get_by_role("searchbox", name="Tìm sản phẩm").fill("sony 7506")
+        expect(page.locator(".catalog-card")).to_have_count(1)
+        page.get_by_role("button", name="Xem Sony MDR-7506").click()
+        dialog = page.get_by_role("dialog")
+        expect(dialog.get_by_role("link", name="Hồ sơ mẫu trên AutoEq")).to_be_visible()
+        expect(dialog.get_by_text("Ashley Pomeroy", exact=False)).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(dialog).not_to_be_visible()
+        page.get_by_role("button", name="Trò chuyện", exact=True).click()
         page.get_by_role("textbox", name="Tin nhắn").fill(
             "SF-0009 tai nghe bên trái không có tiếng, tôi muốn đổi hàng"
         )
@@ -43,6 +63,14 @@ def browser_checks(url):
         page.get_by_role("button", name="Xem chi tiết", exact=True).first.click()
         page.get_by_label("Trạng thái").select_option("reviewing")
         page.get_by_text("status_updated", exact=False).wait_for()
+        page.get_by_role("button", name="Tạo bản nháp", exact=True).click()
+        expect(page.get_by_text("Âm thanh bất thường", exact=True)).to_be_visible()
+        reply = page.get_by_label("Bản nháp gửi khách")
+        assert "SF-0009" in reply.input_value()
+        reply.fill("Bản nháp do nhân viên chỉnh sửa.")
+        expect(page.get_by_role("button", name="Sao chép bản nháp")).to_be_enabled()
+        expect(page.get_by_label("Trạng thái")).to_have_value("reviewing")
+        page.screenshot(path=str(target / "copilot.png"), full_page=True)
         page.screenshot(path=str(target / "staff.png"), full_page=True)
         page.get_by_role("button", name="Đăng xuất", exact=True).click()
         page.set_viewport_size({"width": 390, "height": 844})
@@ -54,9 +82,16 @@ def browser_checks(url):
         expect(page.get_by_role("button", name="Sản phẩm cần đổi trả")).to_be_enabled()
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         page.screenshot(path=str(target / "mobile.png"), full_page=True)
+        page.get_by_role("button", name="Sản phẩm", exact=True).click()
+        page.get_by_role("button", name="Loa", exact=True).click()
+        expect(page.locator(".catalog-card")).to_have_count(3)
+        page.get_by_label("Sắp xếp sản phẩm").select_option("ascending")
+        expect(page.locator(".catalog-card").first.get_by_role("heading")).to_have_text("Desk Monitor")
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        page.screenshot(path=str(target / "catalog-mobile.png"), animations="disabled")
         assert not errors, errors
         browser.close()
-    print("Browser smoke passed: login, proposal, confirmation, refresh, staff update, mobile overflow.")
+    print("Browser smoke passed: support flow, staff update, catalog sources, filtering, sorting, mobile.")
 
 
 def free_port():

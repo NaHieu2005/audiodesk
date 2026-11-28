@@ -15,6 +15,7 @@ from sqlalchemy.exc import IntegrityError, OperationalError
 from backend import db as m
 from backend.providers import ProviderError
 from backend.security import token_hash, verify
+from backend.copilot import CopilotDraft, prepare_draft
 from backend.tools import CreateInput, OrderInput, TicketInput, ToolError, Tools, ticket_data
 from backend.workflow import Workflow
 
@@ -404,6 +405,11 @@ def staff_detail(ticket_id: str, user=Depends(staff), db=Depends(get_db)):
         ).all()
     ]
     return ticket
+
+
+@app.post("/api/staff/tickets/{ticket_id}/draft")
+def draft_ticket_reply(ticket_id: str, user=Depends(staff), db=Depends(get_db)) -> CopilotDraft:
+    return prepare_draft(Tools(db, user), ticket_id)
 
 
 @app.patch("/api/staff/tickets/{ticket_id}")

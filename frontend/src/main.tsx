@@ -1,5 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import {
+  AudioLines, AudioWaveform, BookOpenText, Headphones, LogOut, MessageCircle,
+  Copy, Package, Plus, RotateCcw, Send, ShieldCheck, Sparkles, Ticket as TicketIcon, X,
+} from "lucide-react";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/lora";
 import "./style.css";
 import { Catalog, OrderProductPhoto } from "./catalog";
 
@@ -64,6 +70,15 @@ type Detail = Ticket & {
   order: Order;
   timeline: { name: string; detail: { status: string }; created: string }[];
 };
+type CopilotDraft = {
+  provider: string;
+  status: "ready" | "missing_policy" | "closed";
+  topic: string | null;
+  draft: string | null;
+  checklist: string[];
+  sources: Source[];
+};
+type Tab = "chat" | "orders" | "catalog" | "tickets";
 const statusName: Record<string, string> = {
   delivered: "Đã giao",
   shipped: "Đang vận chuyển",
@@ -77,6 +92,28 @@ const money = (n: number) =>
   new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(
     n,
   );
+const customerNavigation = [
+  { key: "chat", label: "Trò chuyện", shortLabel: "Trò chuyện", Icon: MessageCircle },
+  { key: "orders", label: "Đơn hàng của tôi", shortLabel: "Đơn hàng", Icon: Package },
+  { key: "catalog", label: "Sản phẩm", shortLabel: "Sản phẩm", Icon: Headphones },
+  { key: "tickets", label: "Yêu cầu hỗ trợ", shortLabel: "Yêu cầu", Icon: TicketIcon },
+] as const;
+const staffNavigation = [
+  { key: "tickets", label: "Hộp thư hỗ trợ", shortLabel: "Hộp thư", Icon: TicketIcon },
+] as const;
+
+function Brand() {
+  return <div className="brand">
+    <span className="logo"><AudioWaveform size={23} aria-hidden="true" /></span>
+    AudioDesk
+  </div>;
+}
+
+function StatusBadge({ status }: { status: string }) {
+  return <span className="badge status-badge" data-status={status}>
+    {statusName[status] || status}
+  </span>;
+}
 async function api<T>(url: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch("/api" + url, {
     ...options,
@@ -108,14 +145,89 @@ function Sources({ sources }: { sources: Source[] }) {
     </div>
   );
 }
+
+function TicketCopilot({ ticket }: { ticket: Detail }) {
+  const [result, setResult] = useState<CopilotDraft | null>(null);
+  const [reply, setReply] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
+  const closed = ticket.status === "resolved" || ticket.status === "rejected";
+
+  async function generate() {
+    setBusy(true);
+    setError("");
+    setCopied(false);
+    try {
+      const draft = await api<CopilotDraft>("/staff/tickets/" + encodeURIComponent(ticket.id) + "/draft", { method: "POST" });
+      setResult(draft);
+      setReply(draft.draft ?? "");
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function copy() {
+    setError("");
+    try {
+      await navigator.clipboard.writeText(reply);
+      setCopied(true);
+    } catch {
+      setError("Không thể truy cập clipboard. Bạn có thể chọn và sao chép văn bản trong ô bản nháp.");
+    }
+  }
+
+  return <section className="staff-copilot" aria-labelledby="copilot-heading">
+    <div className="copilot-header">
+      <span className="context-icon"><Sparkles size={19} aria-hidden="true" /></span>
+      <div>
+        <h4 id="copilot-heading">Trợ lý xử lý ticket</h4>
+        <p>Kiểm tra gợi ý và chỉnh bản nháp trước khi sử dụng.</p>
+      </div>
+      {!closed && <button disabled={busy} onClick={generate}>
+        {busy ? "Đang tra chính sách…" : result ? "Tạo lại bản nháp" : "Tạo bản nháp"}
+      </button>}
+    </div>
+    {error && <p className="error" role="alert">{error}</p>}
+    {(closed || result?.status === "closed") && <p>Ticket đã kết thúc.</p>}
+    {result?.status === "missing_policy" && (
+      <p role="status">Chưa tìm thấy chính sách còn hiệu lực phù hợp. Hãy kiểm tra hồ sơ thủ công.</p>
+    )}
+    {result?.status === "ready" && <div className="copilot-result">
+      <div className="row">
+        <strong>{result.topic}</strong>
+        <span className="badge">{result.provider === "demo" ? "Gợi ý theo quy tắc" : "Phân loại bằng LLM"}</span>
+      </div>
+      <div>
+        <b>Cần xác minh</b>
+        <ul>{result.checklist.map((item) => <li key={item}>{item}</li>)}</ul>
+      </div>
+      <div>
+        <b>Chính sách tham chiếu</b>
+        <Sources sources={result.sources} />
+      </div>
+      <label>
+        Bản nháp gửi khách
+        <textarea rows={5} value={reply} onChange={(e) => { setReply(e.target.value); setCopied(false); }} />
+      </label>
+      <div className="copilot-actions">
+        <button disabled={!reply.trim()} onClick={copy}>
+          <Copy size={16} aria-hidden="true" /> Sao chép bản nháp
+        </button>
+        <span role="status">{copied ? "Đã sao chép bản nháp." : ""}</span>
+      </div>
+    </div>}
+  </section>;
+}
+
 function OrderCard({ order, items }: { order: Order; items?: Item[] }) {
   return (
     <div className="order-card">
       <div className="row">
-        <b>{order.id}</b>
-        <span className="badge">
-          {statusName[order.status] || order.status}
-        </span>
+        <b className="reference-number">{order.id}</b>
+        <StatusBadge status={order.status} />
       </div>
       {(items || order.items || []).map((item) => (
         <div className="product" key={item.id}>
@@ -130,7 +242,9 @@ function OrderCard({ order, items }: { order: Order; items?: Item[] }) {
         </div>
       ))}
       <small>
-        {order.delivered ? "Giao ngày " + order.delivered : order.tracking}
+        {order.delivered
+          ? "Giao ngày " + new Date(order.delivered + "T00:00:00Z").toLocaleDateString("vi-VN", { timeZone: "UTC" })
+          : "Vận chuyển · " + order.tracking}
       </small>
     </div>
   );
@@ -142,7 +256,7 @@ function App() {
     [password, setPassword] = useState("Demo123!");
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
-    [tab, setTab] = useState("chat"),
+    [tab, setTab] = useState<Tab>("chat"),
     [orders, setOrders] = useState<Order[]>([]),
     [tickets, setTickets] = useState<Ticket[]>([]);
   const [chat, setChat] = useState(""),
@@ -152,7 +266,7 @@ function App() {
     [progress, setProgress] = useState(""),
     [last, setLast] = useState(""),
     [detail, setDetail] = useState<Detail | null>(null);
-  const bottom = useRef<HTMLDivElement>(null);
+  const messagePane = useRef<HTMLDivElement>(null);
   useEffect(() => {
     api<User>("/auth/me")
       .then(setUser)
@@ -206,8 +320,12 @@ function App() {
     };
   }, [user]);
   useEffect(() => {
-    bottom.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, progress]);
+    const pane = messagePane.current;
+    if (pane) pane.scrollTop = messages.length || progress ? pane.scrollHeight : 0;
+  }, [messages, progress, tab]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [tab]);
   async function login(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
@@ -225,14 +343,24 @@ function App() {
     }
   }
   async function logout() {
+    setBusy(true);
     try {
       await api("/auth/logout", { method: "POST" });
       setUser(null);
+      setOrders([]);
+      setTickets([]);
+      setDetail(null);
       setMessages([]);
       setChat("");
+      setActive(null);
+      setInput("");
+      setLast("");
+      setError("");
       setTab("chat");
     } catch (e) {
       setError((e as Error).message);
+    } finally {
+      setBusy(false);
     }
   }
   async function send(text = input) {
@@ -352,34 +480,19 @@ function App() {
     return (
       <div className="login-layout">
         <section className="intro">
-          <a className="brand">
-            <span className="logo">AD</span> AudioDesk
-          </a>
-          <div>
-            <span className="eyebrow">A LITTLE MORE CARE FOR YOUR AUDIO</span>
-            <h1>
-              Âm thanh tốt.
-              <br />
-              Hỗ trợ tận tâm.
-            </h1>
-            <p>
-              Tra cứu đơn hàng, tìm hiểu chính sách và gửi yêu cầu hỗ trợ trong
-              một cuộc trò chuyện.
-            </p>
-            <div className="sound-wave">
-              {Array.from({ length: 29 }, (_, i) => (
-                <i
-                  key={i}
-                  style={{ height: 18 + Math.sin(i * 0.7) ** 2 * 110 }}
-                />
-              ))}
-            </div>
+          <Brand />
+          <div className="intro-copy">
+            <h1>Hỗ trợ thiết bị âm thanh</h1>
+            <p>Tra đơn hàng, xem chính sách và gửi yêu cầu đổi trả trong cùng một cuộc trò chuyện.</p>
           </div>
-          <small>Cửa hàng và dữ liệu hoàn toàn giả lập · Portfolio demo</small>
+          <a className="intro-credit" href="https://unsplash.com/photos/vKnT3Q0yQNA" target="_blank" rel="noreferrer">
+            Ảnh: Amr Taha™ · Unsplash
+          </a>
         </section>
         <section className="login-side">
           <form onSubmit={login}>
-            <span className="badge">AUDIODESK DEMO</span>
+            <div className="mobile-brand"><Brand /></div>
+            <span className="eyebrow">Tài khoản demo</span>
             <h2>Chào mừng trở lại.</h2>
             <p>Đăng nhập để bắt đầu cuộc trò chuyện.</p>
             <label>
@@ -411,20 +524,23 @@ function App() {
               {busy ? "Đang đăng nhập…" : "Đăng nhập"}
             </button>
             <div className="demo-accounts">
-              <b>Khám phá bản demo</b>
-              <p>Mật khẩu chung: Demo123!</p>
-              <button
-                type="button"
-                onClick={() => setEmail("customer1@demo.local")}
-              >
-                Tài khoản khách hàng
-              </button>
-              <button
-                type="button"
-                onClick={() => setEmail("staff@demo.local")}
-              >
-                Tài khoản nhân viên
-              </button>
+              <p>Chọn vai trò để điền thông tin đăng nhập mẫu.</p>
+              <div className="demo-role-options">
+                <button
+                  type="button"
+                  aria-pressed={email === "customer1@demo.local"}
+                  onClick={() => { setEmail("customer1@demo.local"); setPassword("Demo123!"); }}
+                >
+                  Tài khoản khách hàng
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={email === "staff@demo.local"}
+                  onClick={() => { setEmail("staff@demo.local"); setPassword("Demo123!"); }}
+                >
+                  Tài khoản nhân viên
+                </button>
+              </div>
             </div>
           </form>
         </section>
@@ -432,43 +548,53 @@ function App() {
     );
   const dev = messages.filter((m) => m.payload.developer).at(-1)
     ?.payload.developer;
+  const navigation = user.role === "staff" ? staffNavigation : customerNavigation;
+  const activeTab = user.role === "staff" ? "tickets" : tab;
+  const pageTitle = {
+    chat: "Trung tâm hỗ trợ",
+    orders: "Đơn hàng của bạn",
+    catalog: "Sản phẩm",
+    tickets: user.role === "staff" ? "Hộp thư hỗ trợ" : "Yêu cầu hỗ trợ",
+  }[activeTab];
+  const trackedOrder = orders.find((order) => order.status === "shipped") ?? orders[0];
+  const returnOrder = orders.find((order) => order.status === "delivered") ?? orders[0];
+  const suggestions = [
+    { Icon: Package, label: "Đơn hàng của tôi đâu?", note: "Xem tiến độ giao hàng", text: "Tra cứu " + (trackedOrder?.id ?? "đơn hàng") },
+    {
+      Icon: RotateCcw,
+      label: "Sản phẩm cần đổi trả",
+      note: "Kiểm tra điều kiện tiếp nhận",
+      text: returnOrder
+        ? returnOrder.id + " sản phẩm không hoạt động, tôi muốn đổi hàng"
+        : "Tôi muốn đổi hàng",
+    },
+    {
+      Icon: BookOpenText,
+      label: "Tìm hiểu chính sách",
+      note: "Xem thời hạn và điều kiện",
+      text: "Chính sách đổi trả và bảo hành thế nào?",
+    },
+  ];
   return (
     <div className="app">
       <aside className="sidebar">
-        <a className="brand">
-          <span className="logo">AD</span> AudioDesk
-        </a>
-        <small className="workspace-label">AUDIO STORE / HỖ TRỢ</small>
-        <nav>
-          {(user.role === "staff"
-            ? [["tickets", "▤", "Hộp thư hỗ trợ"]]
-            : [
-                ["chat", "◉", "Trò chuyện"],
-                ["orders", "▣", "Đơn hàng của tôi"],
-                ["catalog", "♪", "Sản phẩm"],
-                ["tickets", "▤", "Yêu cầu hỗ trợ"],
-              ]
-          ).map(([key, icon, label]) => (
+        <Brand />
+        <nav aria-label="Điều hướng chính">
+          {navigation.map(({ key, Icon, label, shortLabel }) => (
             <button
-              className={tab === key ? "selected" : ""}
+              className={activeTab === key ? "selected" : ""}
+              aria-label={label}
+              aria-current={activeTab === key ? "page" : undefined}
               onClick={() => setTab(key)}
               key={key}
             >
-              <span>{icon}</span>
-              {label}
-              {key === "tickets" && <small>{tickets.length}</small>}
+              <Icon size={19} aria-hidden="true" />
+              <span className="nav-label">{label}</span>
+              <span className="nav-short-label">{shortLabel}</span>
+              {key === "tickets" && <small className="nav-count">{tickets.length}</small>}
             </button>
           ))}
         </nav>
-        <div className="sidebar-note">
-          <span className="headphone">♬</span>
-          <b>We’re listening.</b>
-          <p>
-            Một chút hỗ trợ,
-            <br />
-            trọn vẹn trải nghiệm.
-          </p>
-        </div>
         <div className="profile">
           <span className="avatar">{user.name[0]}</span>
           <div>
@@ -477,35 +603,27 @@ function App() {
               {user.role === "staff" ? "Nhân viên demo" : "Khách hàng demo"}
             </small>
           </div>
-          <button onClick={logout} title="Đăng xuất" aria-label="Đăng xuất">
-            ⏻
+          <button className="icon-button" disabled={busy} onClick={logout} title="Đăng xuất" aria-label="Đăng xuất">
+            <LogOut size={17} aria-hidden="true" />
           </button>
         </div>
       </aside>
       <main>
-        <header>
+        <header className="workspace-header">
           <div>
-            <span className="eyebrow">YOUR SOUND. OUR SUPPORT.</span>
-            <h2>
-              {tab === "chat"
-                ? "Trung tâm hỗ trợ"
-                : tab === "orders"
-                  ? "Đơn hàng của bạn"
-                  : tab === "catalog"
-                    ? "Sản phẩm âm thanh"
-                    : "Yêu cầu hỗ trợ"}
-            </h2>
+            <h1>{pageTitle}</h1>
           </div>
           <span className="mode">
-            {user.provider === "demo" ? "Demo mode" : "LLM mode"}
-            <small>Dữ liệu giả lập</small>
+            <AudioLines size={16} aria-hidden="true" />
+            {user.provider === "demo" ? "Chế độ demo" : "Chế độ LLM"}
           </span>
           <button
-            className="mobile-logout"
+            className="icon-button mobile-logout"
+            disabled={busy}
             onClick={logout}
             aria-label="Đăng xuất"
           >
-            Đăng xuất
+            <LogOut size={19} aria-hidden="true" />
           </button>
         </header>
         {error && (
@@ -516,52 +634,43 @@ function App() {
                 Thử gửi lại
               </button>
             )}
-            <button onClick={() => setError("")} aria-label="Đóng thông báo">
-              ×
+            <button className="icon-button" onClick={() => setError("")} aria-label="Đóng thông báo">
+              <X size={19} aria-hidden="true" />
             </button>
           </div>
         )}
-        {tab === "chat" ? (
+        {activeTab === "chat" ? (
           <div className="chat-layout">
             <section className="chat-panel">
               <div className="chat-heading">
-                <span className="agent-avatar">AD</span>
+                <span className="agent-avatar"><AudioWaveform size={22} aria-hidden="true" /></span>
                 <div>
                   <b>Trợ lý AudioDesk</b>
-                  <small>Đồng hành cùng trải nghiệm âm thanh của bạn</small>
+                  <small>Tra đơn, đổi trả và bảo hành</small>
                 </div>
-                <button className="subtle" disabled={busy} onClick={newChat}>
-                  Cuộc trò chuyện mới
+                <button className="subtle" disabled={busy} onClick={newChat} aria-label="Cuộc trò chuyện mới">
+                  <Plus size={17} aria-hidden="true" />
+                  <span>Cuộc trò chuyện mới</span>
                 </button>
               </div>
-              <div className="messages">
+              <div className="messages" ref={messagePane}>
                 {!messages.length && (
                   <div className="welcome">
-                    <span className="welcome-icon">♫</span>
-                    <h1>Xin chào, {user.name.split(" ").at(-1)}.</h1>
-                    <p>Hôm nay mình có thể giúp gì cho bạn?</p>
+                    <div className="welcome-hero editorial-hero">
+                      <div className="editorial-body">
+                        <h2>Xin chào, {user.name.split(" ").at(-1)}.</h2>
+                        <p>Bạn muốn tra đơn hàng hay cần hỗ trợ về thiết bị?</p>
+                      </div>
+                    </div>
                     <div className="suggestions">
-                      {[
-                        ["▣", "Đơn hàng của tôi đâu?", "Tra cứu SF-0001"],
-                        [
-                          "↻",
-                          "Sản phẩm cần đổi trả",
-                          "SF-0001 tai nghe bên trái không có tiếng, tôi muốn đổi hàng",
-                        ],
-                        [
-                          "▧",
-                          "Tìm hiểu chính sách",
-                          "Chính sách đổi trả và bảo hành thế nào?",
-                        ],
-                      ].map(([icon, label, text]) => (
+                      {suggestions.map(({ Icon, label, note, text }) => (
                         <button
                           key={label}
                           disabled={busy || !chat}
                           onClick={() => send(text)}
                         >
-                          <span>{icon}</span>
-                          <b>{label}</b>
-                          <small>Bắt đầu trò chuyện</small>
+                          <span className="suggestion-icon"><Icon size={21} aria-hidden="true" /></span>
+                          <span className="suggestion-copy"><b>{label}</b><small>{note}</small></span>
                         </button>
                       ))}
                     </div>
@@ -665,7 +774,6 @@ function App() {
                     <span /> {progress}…
                   </div>
                 )}
-                <div ref={bottom} />
               </div>
               <form
                 className="composer"
@@ -686,36 +794,41 @@ function App() {
                     className="primary"
                     disabled={busy || !input.trim() || !chat}
                   >
-                    Gửi
+                    <Send size={16} aria-hidden="true" /> Gửi
                   </button>
                 </div>
-                <small>
-                  Trợ lý demo có thể cần nhân viên xác minh. Không thực hiện
-                  hoàn tiền tự động.
-                </small>
+                <small>Đề xuất đổi trả cần bạn xác nhận trước khi gửi cho nhân viên.</small>
               </form>
             </section>
             <aside className="context">
-              <span className="eyebrow">MỘT CHÚT THÔNG TIN</span>
-              <h3>Hỗ trợ dễ dàng hơn.</h3>
-              <p>
-                Chuẩn bị mã đơn hàng và mô tả vấn đề để mình giúp bạn nhanh hơn.
-              </p>
-              <div className="context-box">
-                <span>↻</span>
-                <b>Đổi trả trong 30 ngày</b>
-                <p>Với lỗi sản phẩm, tính từ ngày giao hàng.</p>
-              </div>
-              <div className="context-box">
-                <span>♧</span>
-                <b>Bảo hành tới 365 ngày</b>
-                <p>Yêu cầu được nhân viên kiểm tra và xác minh.</p>
-              </div>
-              <hr />
-              <small>
-                Mốc thời gian theo chính sách cửa hàng giả lập. Đổi ý: trong 7
-                ngày.
-              </small>
+              {trackedOrder && <section className="context-panel">
+                <div className="context-title">
+                  <span className="context-icon"><Package size={19} aria-hidden="true" /></span>
+                  <h2>{trackedOrder.status === "shipped" ? "Đơn đang giao" : "Đơn của bạn"}</h2>
+                </div>
+                <div className="context-order">
+                  <span className="reference-number">{trackedOrder.id}</span>
+                  <StatusBadge status={trackedOrder.status} />
+                </div>
+                {trackedOrder.items?.[0] && <p>{trackedOrder.items[0].name}</p>}
+                <button onClick={() => setTab("orders")}>Xem đơn hàng</button>
+              </section>}
+              <section className="context-panel policy-panel">
+                <div className="context-title">
+                  <span className="context-icon"><ShieldCheck size={19} aria-hidden="true" /></span>
+                  <h2>Đổi trả và bảo hành</h2>
+                </div>
+                <dl>
+                  <div><dt>Đổi trả do lỗi</dt><dd>30 ngày</dd></div>
+                  <div><dt>Đổi ý</dt><dd>7 ngày</dd></div>
+                  <div><dt>Bảo hành lỗi</dt><dd>365 ngày</dd></div>
+                </dl>
+                <small>Mốc tính từ ngày giao hàng theo chính sách demo.</small>
+              </section>
+              <button className="context-catalog" onClick={() => setTab("catalog")}>
+                <Headphones size={21} aria-hidden="true" />
+                Khám phá thiết bị
+              </button>
               <details className="developer">
                 <summary>Thông tin demo / Developer</summary>
                 <p>Provider: {dev?.provider || user.provider}</p>
@@ -731,9 +844,9 @@ function App() {
               </details>
             </aside>
           </div>
-        ) : tab === "catalog" ? (
+        ) : activeTab === "catalog" ? (
           <Catalog />
-        ) : tab === "orders" ? (
+        ) : activeTab === "orders" ? (
           <section className="page-content">
             <p className="muted">
               Dữ liệu mẫu của cửa hàng âm thanh. Chọn đơn hàng để được hỗ trợ.
@@ -781,14 +894,14 @@ function App() {
                 tickets.map((t) => (
                   <article key={t.id}>
                     <div>
-                      <b>{t.id}</b>
+                      <b className="reference-number">{t.id}</b>
                       <small>
                         {t.order_id} · {t.item_id} ·{" "}
                         {t.kind === "return" ? "Đổi trả" : "Bảo hành"}
                       </small>
                       <p>{t.issue}</p>
                     </div>
-                    <span className="badge">{statusName[t.status]}</span>
+                    <StatusBadge status={t.status} />
                     {user.role === "staff" ? (
                       <button onClick={() => loadDetail(t.id)}>
                         Xem chi tiết
@@ -809,6 +922,7 @@ function App() {
                 <p>{detail.issue}</p>
                 <OrderCard order={detail.order} />
                 <Sources sources={detail.sources} />
+                <TicketCopilot key={detail.id + ":" + detail.status} ticket={detail} />
                 <label>
                   Trạng thái
                   <select
@@ -839,8 +953,10 @@ function App() {
           </section>
         )}
         <footer>
-          AudioDesk · Cửa hàng âm thanh giả lập{" "}
-          <span>Built with care, for better support.</span>
+          <span>AudioDesk · Cửa hàng demo</span>
+          {(activeTab === "catalog" || activeTab === "chat") && (
+            <a href="https://unsplash.com/photos/eI4dUz-AjuA" target="_blank" rel="noreferrer">Ảnh bìa: Creatopy</a>
+          )}
         </footer>
       </main>
     </div>

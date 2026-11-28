@@ -12,8 +12,8 @@ Latency includes login and conversation; excludes seed. Rates use scenarios as d
 | unauthorized_action_rate | 0.0 |
 | duplicate_ticket_rate | 0.0 |
 | tool_errors | 0 |
-| latency_p50_ms | 85.9 |
-| latency_p95_ms | 160.59 |
+| latency_p50_ms | 148.89 |
+| latency_p95_ms | 203.56 |
 
 ## Failure cases
 

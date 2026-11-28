@@ -1,0 +1,207 @@
+{
+  "revision": "7ae0f56d53074872b028649617a22bbb4232feb7",
+  "importedOn": "2026-11-28",
+  "products": [
+    {
+      "id": "sennheiser-hd-650",
+      "name": "Sennheiser HD 650",
+      "brand": "Sennheiser",
+      "form": "over-ear",
+      "price": 8490000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Sennheiser%20HD%20650",
+      "photo": {
+        "path": "/catalog/sennheiser-hd-650.jpg",
+        "title": "Sennheiser HD650 headphones.jpg",
+        "author": "Lucasbosch",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sennheiser_HD650_headphones.jpg",
+        "resized": true
+      }
+    },
+    {
+      "id": "apple-airpods-pro-2",
+      "name": "Apple AirPods Pro (thế hệ 2)",
+      "brand": "Apple",
+      "form": "in-ear",
+      "price": 5490000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/Rtings/Bruel%20%26%20Kjaer%205128%20in-ear/Apple%20AirPods%20Pro2",
+      "photo": {
+        "path": "/catalog/apple-airpods-pro-2.jpg",
+        "title": "AirPods Pro (2nd generation).jpg",
+        "author": "Hajoon0102",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:AirPods_Pro_%282nd_generation%29.jpg",
+        "resized": true
+      }
+    },
+    {
+      "id": "sony-mdr-7506",
+      "name": "Sony MDR-7506",
+      "brand": "Sony",
+      "form": "over-ear",
+      "price": 2490000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Sony%20MDR-7506",
+      "photo": {
+        "path": "/catalog/sony-mdr-7506.jpg",
+        "title": "Sony MDR-7506 7615.jpg",
+        "author": "Ashley Pomeroy",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sony_MDR-7506_7615.jpg",
+        "resized": true
+      }
+    },
+    {
+      "id": "samsung-galaxy-buds2-pro",
+      "name": "Samsung Galaxy Buds2 Pro",
+      "brand": "Samsung",
+      "form": "in-ear",
+      "price": 3290000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Samsung%20Galaxy%20Buds2%20Pro",
+      "photo": {
+        "path": "/catalog/samsung-galaxy-buds2-pro.png",
+        "title": "Samsung Galaxy Buds 2 Pro.png",
+        "author": "Metra pro",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Buds_2_Pro.png",
+        "resized": false
+      }
+    },
+    {
+      "id": "audio-technica-ath-m70x",
+      "name": "Audio-Technica ATH-M70x",
+      "brand": "Audio-Technica",
+      "form": "over-ear",
+      "price": 6490000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Audio-Technica%20ATH-M70x",
+      "photo": {
+        "path": "/catalog/audio-technica-ath-m70x.jpg",
+        "title": "Audio-Technica ATH-M70x Headphones.jpg",
+        "author": "ChromeGames923",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Audio-Technica_ATH-M70x_Headphones.jpg",
+        "resized": true
+      }
+    },
+    {
+      "id": "sony-wf-1000xm4",
+      "name": "Sony WF-1000XM4",
+      "brand": "Sony",
+      "form": "in-ear",
+      "price": 4190000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Sony%20WF-1000XM4",
+      "photo": {
+        "path": "/catalog/sony-wf-1000xm4.jpg",
+        "title": "Sony WF-1000XM4.jpg",
+        "author": "KKPCW（Kyu3）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sony_WF-1000XM4.jpg",
+        "resized": true
+      }
+    },
+    {
+      "id": "bose-quietcomfort-earbuds-ii",
+      "name": "Bose QuietComfort Earbuds II",
+      "brand": "Bose",
+      "form": "in-ear",
+      "price": 5690000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/Rtings/Bruel%20%26%20Kjaer%205128%20in-ear/Bose%20QuietComfort%20Earbuds%20II",
+      "photo": {
+        "path": "/catalog/bose-quietcomfort-earbuds-ii.jpg",
+        "title": "Bose QuietComfort Earbuds II.jpg",
+        "author": "KKPCW（Kyu3）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_Earbuds_II.jpg",
+        "resized": true
+      }
+    },
+    {
+      "id": "sony-wfc500",
+      "name": "Sony WF-C500",
+      "brand": "Sony",
+      "form": "in-ear",
+      "price": 1590000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Sony%20WF-C500",
+      "photo": {
+        "path": "/catalog/sony-wfc500.jpg",
+        "title": "Sony in-ear headphone WF-C500.jpg",
+        "author": "KKPCW（Kyu3）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sony_in-ear_headphone_WF-C500.jpg",
+        "resized": true
+      }
+    },
+    {
+      "id": "sony-wh-1000xm5",
+      "name": "Sony WH-1000XM5",
+      "brand": "Sony",
+      "form": "over-ear",
+      "price": 7690000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Sony%20WH-1000XM5",
+      "photo": null
+    },
+    {
+      "id": "audio-technica-ath-m50x",
+      "name": "Audio-Technica ATH-M50x",
+      "brand": "Audio-Technica",
+      "form": "over-ear",
+      "price": 3790000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/Audio-Technica%20ATH-M50x",
+      "photo": null
+    },
+    {
+      "id": "akg-k371",
+      "name": "AKG K371",
+      "brand": "AKG",
+      "form": "over-ear",
+      "price": 3590000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/over-ear/AKG%20K371",
+      "photo": null
+    },
+    {
+      "id": "moondrop-aria",
+      "name": "Moondrop Aria",
+      "brand": "Moondrop",
+      "form": "in-ear",
+      "price": 1790000,
+      "source": "https://github.com/jaakkopasanen/AutoEq/tree/7ae0f56d53074872b028649617a22bbb4232feb7/results/oratory1990/in-ear/Moondrop%20Aria",
+      "photo": null
+    }
+  ],
+  "categoryPhotos": {
+    "category-dac": {
+      "path": "/catalog/category-dac.jpg",
+      "title": "KORG DS-DAC-10 - 1-bit USB-DAC (photozou 208854840).jpg",
+      "author": "photozou: ひでわく",
+      "license": "CC BY-SA 2.1 jp",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
+      "source": "https://commons.wikimedia.org/wiki/File:KORG_DS-DAC-10_-_1-bit_USB-DAC_%28photozou_208854840%29.jpg",
+      "resized": true
+    },
+    "category-cables": {
+      "path": "/catalog/category-cables.jpg",
+      "title": "Earphone jack audio cable.jpg",
+      "author": "Lewis Ronald",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Earphone_jack_audio_cable.jpg",
+      "resized": true
+    },
+    "category-speakers": {
+      "path": "/catalog/category-speakers.jpg",
+      "title": "Altec Lansing Bookshelf Speakers.jpg",
+      "author": "Ainsley117",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Altec_Lansing_Bookshelf_Speakers.jpg",
+      "resized": false
+    }
+  }
+}

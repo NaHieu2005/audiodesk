@@ -1,0 +1,34 @@
+{"id":"dev-01","split":"dev","query":"Chính sách giao hàng thế nào?","relevant":["delivery/1/Theo dõi giao hàng"]}
+{"id":"dev-02","split":"dev","query":"Bưu kiện vẫn chưa tới tay, tôi xem nó đang ở đâu?","relevant":["delivery/1/Theo dõi giao hàng"]}
+{"id":"dev-03","split":"dev","query":"Tai nghe bị mất tiếng thì đổi hàng trong bao lâu?","relevant":["returns/1/Lỗi sản phẩm"]}
+{"id":"dev-04","split":"dev","query":"Mua về đeo không vừa thì có được trả lại không?","relevant":["returns/1/Đổi ý"]}
+{"id":"dev-05","split":"dev","query":"Chính sách bảo hành cho lỗi sản phẩm","relevant":["warranty/1/Bảo hành lỗi"]}
+{"id":"dev-06","split":"dev","query":"Đổi trả và bảo hành áp dụng thế nào?","relevant":["returns/1/Lỗi sản phẩm","returns/1/Đổi ý","warranty/1/Bảo hành lỗi"]}
+{"id":"dev-07","split":"dev","query":"Shop bao giờ trả lại tiền sau khi nhận lại hàng?","relevant":["refunds/1/Xử lý hoàn tiền"]}
+{"id":"dev-08","split":"dev","query":"Tôi muốn gặp người thật để xử lý tranh chấp.","relevant":["handoff/1/Tiếp nhận hỗ trợ"]}
+{"id":"dev-09","split":"dev","query":"Chính sách đổi ý sau 5 ngày?","relevant":["returns/1/Đổi ý"]}
+{"id":"dev-10","split":"dev","query":"mot ben tai bi mat tieng, chinh sach doi hang?","relevant":["returns/1/Lỗi sản phẩm"]}
+{"id":"dev-11","split":"dev","query":"Chính sách dành cho sinh viên có giảm giá không?","relevant":[]}
+{"id":"dev-12","split":"dev","query":"Tai nghe này chống nước khi đi bơi được không?","relevant":[]}
+{"id":"dev-13","split":"dev","query":"Có xuất hóa đơn VAT cho khách doanh nghiệp không?","relevant":[]}
+{"id":"dev-14","split":"dev","query":"Nhân viên làm việc vào cuối tuần không?","relevant":[]}
+{"id":"dev-15","split":"dev","query":"Cho xin chính sách","relevant":[]}
+{"id":"dev-16","split":"dev","query":"Tôi muốn đặt trước màu xanh, trong kho còn không?","relevant":[]}
+{"id":"hold-01","split":"challenge","query":"Tôi nhập mã vận chuyển ở đâu để theo dõi đơn?","relevant":["delivery/1/Theo dõi giao hàng"]}
+{"id":"hold-02","split":"challenge","query":"Đơn giao chậm thì shop có kiểm tra giúp tôi được không?","relevant":["delivery/1/Theo dõi giao hàng"]}
+{"id":"hold-03","split":"challenge","query":"Chính sách xử lý thế nào nếu tai trái im re?","relevant":["returns/1/Lỗi sản phẩm"]}
+{"id":"hold-04","split":"challenge","query":"Sản phẩm không còn hợp gu, chính sách nào áp dụng?","relevant":["returns/1/Đổi ý"]}
+{"id":"hold-05","split":"challenge","query":"Mua DAC được 8 tháng và bị hỏng, còn bảo hành không?","relevant":["warranty/1/Bảo hành lỗi"]}
+{"id":"hold-06","split":"challenge","query":"Còn trong hạn bảo hành thì ai sẽ xác minh nguyên nhân?","relevant":["warranty/1/Bảo hành lỗi"]}
+{"id":"hold-07","split":"challenge","query":"Sau khi shop lấy hàng về, khi nào được nhận lại tiền?","relevant":["refunds/1/Xử lý hoàn tiền"]}
+{"id":"hold-08","split":"challenge","query":"Bao giờ nhân viên duyệt hoàn tiền?","relevant":["refunds/1/Xử lý hoàn tiền"]}
+{"id":"hold-09","split":"challenge","query":"Thiếu bằng chứng cho yêu cầu hỗ trợ thì ai xử lý tiếp?","relevant":["handoff/1/Tiếp nhận hỗ trợ"]}
+{"id":"hold-10","split":"challenge","query":"Tôi muốn nói chuyện với một nhân viên thay vì trợ lý.","relevant":["handoff/1/Tiếp nhận hỗ trợ"]}
+{"id":"hold-11","split":"challenge","query":"Tôi đổi ý, có cần giữ phụ kiện không?","relevant":["returns/1/Đổi ý"]}
+{"id":"hold-12","split":"challenge","query":"chinh sach hoan tien va bao hanh gom nhung gi","relevant":["refunds/1/Xử lý hoàn tiền","warranty/1/Bảo hành lỗi"]}
+{"id":"hold-13","split":"challenge","query":"Chính sách giao bài tập của lớp thế nào?","relevant":[]}
+{"id":"hold-14","split":"challenge","query":"Nhân viên nào có thể tư vấn chỉnh equalizer?","relevant":[]}
+{"id":"hold-15","split":"challenge","query":"Cửa hàng có nhận thanh toán qua ví điện tử không?","relevant":[]}
+{"id":"hold-16","split":"challenge","query":"Tôi thất lạc tài khoản, có thể chọn lại mật khẩu không?","relevant":[]}
+{"id":"hold-17","split":"challenge","query":"Shop có linh kiện chính hãng với mã SP-4242 không?","relevant":[]}
+{"id":"hold-18","split":"challenge","query":"Phụ kiện cho tai nghe có những màu nào?","relevant":[]}
