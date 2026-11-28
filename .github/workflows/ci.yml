@@ -1,0 +1,40 @@
+name: AudioDesk checks
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.10'
+      - run: uv sync --frozen
+      - run: uv run ruff check backend tests scripts
+      - run: uv run alembic upgrade head
+      - run: uv run alembic check
+      - run: uv run python -m backend.seed
+      - run: uv run pytest -q
+      - run: uv run python -m backend.evaluate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-evaluation
+          path: reports/demo-all.*
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build

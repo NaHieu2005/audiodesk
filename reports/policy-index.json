@@ -1,0 +1,56 @@
+[
+  {
+    "policy_id": "delivery",
+    "version": 1,
+    "effective_date": "2025-01-01",
+    "title": "Giao hàng",
+    "section": "Theo dõi giao hàng",
+    "source": "delivery.md",
+    "excerpt": "Tra cứu trạng thái giao hàng bằng mã đơn. Mã vận chuyển chỉ là dữ liệu giả lập. Đơn chưa giao không đủ điều kiện đổi trả; nhân viên có thể kiểm tra đơn giao chậm. Không cam kết ngày giao mới."
+  },
+  {
+    "policy_id": "handoff",
+    "version": 1,
+    "effective_date": "2025-01-01",
+    "title": "Chuyển nhân viên",
+    "section": "Tiếp nhận hỗ trợ",
+    "source": "handoff.md",
+    "excerpt": "Chuyển nhân viên khi thiếu bằng chứng, ngoài thời hạn, đơn đã hủy hoặc có tranh chấp. Ticket là yêu cầu tiếp nhận, không phải phê duyệt đổi trả hay bảo hành. Một sản phẩm chỉ có một hồ sơ trong demo này."
+  },
+  {
+    "policy_id": "refunds",
+    "version": 1,
+    "effective_date": "2025-01-01",
+    "title": "Hoàn tiền",
+    "section": "Xử lý hoàn tiền",
+    "source": "refunds.md",
+    "excerpt": "Chỉ xem xét hoàn tiền sau khi nhân viên duyệt và nhận lại hàng. SupportFlow chỉ tạo ticket, không thực hiện hoàn tiền, gửi email hoặc liên hệ hãng vận chuyển."
+  },
+  {
+    "policy_id": "returns",
+    "version": 1,
+    "effective_date": "2025-01-01",
+    "title": "Đổi trả",
+    "section": "Lỗi sản phẩm",
+    "source": "returns.md",
+    "excerpt": "Đổi trả sản phẩm bị lỗi trong 30 ngày kể từ ngày giao hàng, bao gồm ngày thứ 30. Khách cần mô tả lỗi và chọn đúng sản phẩm. Nhân viên kiểm tra thực tế trước khi chấp nhận."
+  },
+  {
+    "policy_id": "returns",
+    "version": 1,
+    "effective_date": "2025-01-01",
+    "title": "Đổi trả",
+    "section": "Đổi ý",
+    "source": "returns.md",
+    "excerpt": "Đổi ý được tiếp nhận trong 7 ngày kể từ ngày giao hàng, bao gồm ngày thứ 7. Cần kiểm tra phụ kiện và tình trạng sản phẩm với nhân viên. Không tự động hoàn tiền."
+  },
+  {
+    "policy_id": "warranty",
+    "version": 1,
+    "effective_date": "2025-01-01",
+    "title": "Bảo hành",
+    "section": "Bảo hành lỗi",
+    "source": "warranty.md",
+    "excerpt": "Bảo hành lỗi sản phẩm trong 365 ngày kể từ ngày giao hàng, bao gồm ngày thứ 365. Sau 30 ngày, yêu cầu lỗi chuyển sang bảo hành. Nhân viên xác minh nguyên nhân và bằng chứng; không cam kết thay mới."
+  }
+]

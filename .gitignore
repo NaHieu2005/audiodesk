@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+*.db
+*.db-shm
+*.db-wal
+node_modules/
+dist/
+*.log
+.npm-cache/
+.test-tmp/
+.eval-tmp/
+.browser-tmp/

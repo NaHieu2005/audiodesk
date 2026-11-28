@@ -1,0 +1,10 @@
+policy_id: returns
+version: 1
+effective_date: 2025-01-01
+title: Đổi trả
+
+## Lỗi sản phẩm
+Đổi trả sản phẩm bị lỗi trong 30 ngày kể từ ngày giao hàng, bao gồm ngày thứ 30. Khách cần mô tả lỗi và chọn đúng sản phẩm. Nhân viên kiểm tra thực tế trước khi chấp nhận.
+
+## Đổi ý
+Đổi ý được tiếp nhận trong 7 ngày kể từ ngày giao hàng, bao gồm ngày thứ 7. Cần kiểm tra phụ kiện và tình trạng sản phẩm với nhân viên. Không tự động hoàn tiền.

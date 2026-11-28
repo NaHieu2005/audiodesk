@@ -1,0 +1,21 @@
+[project]
+name = "audiodesk"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi==0.118.0", "uvicorn==0.34.2", "pydantic==2.11.4",
+  "sqlalchemy==2.0.41", "alembic==1.16.1", "psycopg[binary]==3.2.9",
+  "langgraph==0.4.8", "httpx==0.28.1", "rank-bm25==0.2.2",
+  "python-dotenv==1.1.0"
+]
+[dependency-groups]
+dev = ["pytest==8.3.5", "ruff==0.11.11"]
+browser = ["playwright==1.56.0"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
